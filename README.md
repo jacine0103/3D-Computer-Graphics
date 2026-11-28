@@ -18,9 +18,9 @@
 <img width="500" alt="Screenshot 2026-11-28 035921" src="https://github.com/user-attachments/assets/4a3e194d-b051-4bfc-b080-8f9f37707f15" />
 
 # how to complete these tasks
-### Model Transformation (Model Matrix)
+## Model Transformation (Model Matrix)
 Order (translation, rotation, scaling): `return T.mult(R).mult(S);`
-### Camera Transformation (View Matrix)
+## Camera Transformation (View Matrix)
 1. Compute orthonormal camera basis vectors
 ```
         Vector3 z = Vector3.sub(pos, lookat);
@@ -40,7 +40,7 @@ Order (translation, rotation, scaling): `return T.mult(R).mult(S);`
         worldView.m[8] = z.x();  worldView.m[9] = z.y();  worldView.m[10] = z.z();  worldView.m[11] = -Vector3.dot(z, pos);
         worldView.m[12] = 0.0f;  worldView.m[13] = 0.0f;  worldView.m[14] = 0.0f;   worldView.m[15] = 1.0f;
 ```
-### Perspective Rendering (Projection Matrix)
+## Perspective Rendering (Projection Matrix)
 
 $$
 \text{Projection Matrix} = \begin{bmatrix}
@@ -62,7 +62,7 @@ $$
         projection.m[11] = -(2.0f * f * n) / (f - n);
         projection.m[14] = -1.0f;
 ```
-### Depth Buffer
+## Depth Buffer
 1. Area of triangle ABC: `float area = (b.x - a.x) * (c.y - a.y) - (c.x - a.x) * (b.y - a.y);`
 2. Barycentric weights: sub-triangle area opposite each vertex / total area
 ```
@@ -70,7 +70,7 @@ $$
     float w1 = ((c.x - x) * (a.y - y) - (a.x - x) * (c.y - y)) / area; // PCA
     float w2 = 1.0 - w0 - w1;                                          // PAB
 ```
-### Camera Control
+## Camera Control
 Press keybroad to move forward / backward, left / right, up / down 
 ```
       // Move forward / backward (Z-axis)
@@ -103,7 +103,7 @@ Press keybroad to move forward / backward, left / right, up / down
         lookat.y -= speed;
       }
 ```
-### Backculling
+## Backculling
 Compute 2D cross product `crossZ`. If `crossZ` <=0, don't draw line.
 ```
             // Compute 2D cross product (z-component)
