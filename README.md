@@ -60,7 +60,7 @@
             w_pos[i] = M.mult(aVertexPosition[i].getVector4(1.0)).xyz();
         }
 ```
-2. Calculate $\color{red}{face normal}$
+2. Calculate <ins>face normal</ins>
 ```
         Vector3 edge1 = Vector3.sub(w_pos[1], w_pos[0]);
         Vector3 edge2 = Vector3.sub(w_pos[2], w_pos[0]);
@@ -106,7 +106,7 @@
 3. Lighting is calculated only once per triangle.
 ## Gouraud Shading
 1. Calculate lighting for each of the 3 vertices: `for (int i = 0; i < 3; i++)`
-2. Transform vertex positions and vertex normals to world space
+2. Transform vertex positions and <ins>vertex normals</ins> to world space
 ```
             Vector3 w_pos    = M.mult(aVertexPosition[i].getVector4(1.0)).xyz();
             Vector3 w_normal = M.mult(aVertexNormal[i].getVector4(0.0)).xyz().unit_vector();
@@ -140,8 +140,8 @@
 ||Flat Shading|Gouraud Shading|Phong Shading|
 | -------- | -------- | -------- |-|
 |Lighting Calculation Frequency|Per-Triangle|Per-Vertex|Per-Pixel / Fragment
-Normal vectors|Face Normal|頂點法向量（Vertex Normal）|經重心座標插值後的像素法向量
-插值對象|無（整個面同色）|頂點計算出的顏色（Color）|頂點的世界座標與法向量
-視覺效果|明顯的多邊形稜角切面感|表面平滑，但高光（Specular）若落在三角形內部會失真或消失|最平滑細膩，能精確呈現銳利的鏡面高光
-運算效能|最快|中等|最耗效能
+Normal vectors|Face Normal|Vertex Normal|Pixel normal vectors interpolated via barycentric coordinates
+Interpolation Object|None (entire surface is the same color)|Color calculated at the vertex|Vertex world coordinates and normal vectors
+Visual Effect | Noticeable faceted, polygonal appearance | Surface appears smooth| Smoothest and most refined
+Computing Performance | Fastest | Medium | Most Demanding
 
